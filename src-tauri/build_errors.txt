@@ -1,0 +1,4 @@
+    Checking winapi v0.3.9
+    Checking rdev v0.5.3
+    Checking tauri-appwindows-stellarium-wallpaper v0.1.0 (C:\Users\yashv\Documents\Projects\Windows_Stellarium_Wallpaper\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 51.88s

@@ -1,0 +1,17 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Capability for the main widgets window",
+  "windows": ["stellarium", "clock", "sticky", "todo"],
+  "permissions": [
+    "core:default",
+    "opener:default",
+    "wallpaper:default",
+    "autostart:default",
+    "core:window:allow-start-dragging",
+    "core:window:allow-close",
+    "core:window:allow-minimize",
+    "core:window:allow-set-size",
+    "core:window:allow-set-position"
+  ]
+}

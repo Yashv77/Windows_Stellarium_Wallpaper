@@ -1,0 +1,9 @@
+   Compiling tauri-appwindows-stellarium-wallpaper v0.1.0 (C:\Users\yashv\Documents\Projects\Windows_Stellarium_Wallpaper\src-tauri)
+error[E0432]: unresolved import `windows_sys::Win32::UI::WindowsAndMessaging::ScreenToClient`
+ --> src\lib.rs:7:67
+  |
+7 |     EnumChildWindows, GetClassNameW, PostMessageW, GetWindowRect, ScreenToClient,
+  |                                                                   ^^^^^^^^^^^^^^ no `ScreenToClient` in `Win32::UI::WindowsAndMessaging`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `tauri-appwindows-stellarium-wallpaper` (lib) due to 1 previous error

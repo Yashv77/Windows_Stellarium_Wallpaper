@@ -1,0 +1,55 @@
+    Checking tauri-appwindows-stellarium-wallpaper v0.1.0 (C:\Users\yashv\Documents\Projects\Windows_Stellarium_Wallpaper\src-tauri)
+warning: unused import: `Manager`
+ --> src\lib.rs:1:13
+  |
+1 | use tauri::{Manager, WebviewUrl, WebviewWindowBuilder};
+  |             ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0277]: `*mut c_void` cannot be sent between threads safely
+  --> src\lib.rs:11:1
+   |
+11 | / lazy_static::lazy_static! {
+12 | |     static ref STELL_WEBVIEW: Mutex<HWND> = Mutex::new(0 as _);
+13 | |     static ref LAST_X: Mutex<i32> = Mutex::new(0);
+14 | |     static ref LAST_Y: Mutex<i32> = Mutex::new(0);
+15 | | }
+   | |_^ `*mut c_void` cannot be sent between threads safely
+   |
+   = help: the trait `Send` is not implemented for `*mut c_void`
+   = note: required for `std::sync::Mutex<*mut c_void>` to implement `Sync`
+note: required by a bound in `Lazy`
+  --> C:\Users\yashv\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\lazy_static-1.5.0\src\inline_lazy.rs:19:20
+   |
+19 | pub struct Lazy<T: Sync>(Cell<MaybeUninit<T>>, Once);
+   |                    ^^^^ required by this bound in `Lazy`
+   = note: this error originates in the macro `__lazy_static_create` which comes from the expansion of the macro `lazy_static::lazy_static` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: `*mut c_void` cannot be sent between threads safely
+   --> src\lib.rs:165:32
+    |
+165 |               std::thread::spawn(move || {
+    |               ------------------ ^------
+    |               |                  |
+    |  _____________|__________________within this `{closure@src\lib.rs:165:32: 165:39}`
+    | |             |
+    | |             required by a bound introduced by this call
+166 | |                 std::thread::sleep(std::time::Duration::from_millis(3000));
+167 | |                 let sw = unsafe { find_render_widget(s_hwnd) };
+168 | |                 *STELL_WEBVIEW.lock().unwrap() = sw;
+169 | |             });
+    | |_____________^ `*mut c_void` cannot be sent between threads safely
+    |
+    = help: within `{closure@src\lib.rs:165:32: 165:39}`, the trait `Send` is not implemented for `*mut c_void`
+note: required because it's used within this closure
+   --> src\lib.rs:165:32
+    |
+165 |             std::thread::spawn(move || {
+    |                                ^^^^^^^
+note: required by a bound in `std::thread::spawn`
+   --> /rustc/4a4ef493e3a1488c6e321570238084b38948f6db/library\std\src\thread\functions.rs:125:0
+
+For more information about this error, try `rustc --explain E0277`.
+warning: `tauri-appwindows-stellarium-wallpaper` (lib) generated 1 warning
+error: could not compile `tauri-appwindows-stellarium-wallpaper` (lib) due to 2 previous errors; 1 warning emitted
